@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emojis para copiar — Dev Tools</title>
+<meta name="description" content="Todos los emojis de Unicode por categorías, con nombres en español, tonos de piel y su código en HTML, JavaScript, Java o Python. Haz clic y se copia.">
+<link rel="canonical" href="https://arquitechthor.github.io/dev-tools/emojis.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-logo" src="assets/logo.svg" alt="" width="32" height="32">
+      Dev Tools
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <div class="nav-menu">
+        <button class="nav-menu-btn" type="button" aria-expanded="false">Herramientas</button>
+        <div class="nav-submenu">
+          <a href="json-formatter.html">JSON formatter</a>
+          <a href="emojis.html" aria-current="page">Emojis</a>
+        </div>
+      </div>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1">
+<section class="herramienta">
+  <div class="container ancho">
+    <header class="herr-cab">
+      <h1><span class="gradient-text">Emojis</span> para copiar</h1>
+      <p>Todos los emojis del estándar Unicode, por categorías y con su nombre en español. Haz clic en uno y se
+        copia; abajo tienes su código para pegarlo en HTML, CSS, JavaScript, Java o Python.</p>
+      <p class="privado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> La lista va incluida en la página: buscar y copiar no hace ninguna llamada de red.</p>
+    </header>
+
+    <div class="barra emo-barra" role="toolbar" aria-label="Buscar y filtrar emojis">
+      <label class="emo-buscar">
+        <span class="visually-hidden">Buscar emoji</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="search" id="buscar" placeholder="Buscar: corazón, gato, fiesta, check… (también en inglés)" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="emo-tonos" role="radiogroup" aria-label="Tono de piel" id="tonos"></div>
+      <label>Compatibilidad
+        <select id="compat" aria-describedby="compat-nota"></select>
+      </label>
+    </div>
+    <p class="emo-nota" id="compat-nota"></p>
+
+    <nav class="emo-cats" id="cats" aria-label="Categorías"></nav>
+
+    <div class="emo-cuerpo">
+      <div class="emo-lista" id="lista" aria-label="Emojis"></div>
+
+      <aside class="emo-lado" aria-label="Emoji elegido">
+        <div class="panel emo-detalle" id="detalle">
+          <div class="panel-cab"><span>Emoji elegido</span></div>
+          <div class="emo-detalle-cuerpo">
+            <div class="emo-grande" id="det-emoji" aria-hidden="true">👆</div>
+            <div>
+              <h2 class="emo-det-nombre" id="det-nombre">Elige un emoji</h2>
+              <p class="emo-det-info" id="det-info">Haz clic en cualquiera para copiarlo y ver aquí sus códigos.</p>
+            </div>
+          </div>
+          <dl class="emo-formatos" id="det-formatos"></dl>
+        </div>
+
+        <div class="panel emo-texto">
+          <div class="panel-cab">
+            <label for="texto">Tu texto</label>
+            <div class="grupo">
+              <button class="btn btn-secondary btn-sm" type="button" id="texto-copiar">Copiar</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="texto-limpiar">Limpiar</button>
+            </div>
+          </div>
+          <textarea id="texto" rows="3" placeholder="Para juntar varios: activa «Añadir al texto» y ve haciendo clic."></textarea>
+          <label class="emo-acumular"><input type="checkbox" id="acumular"> Añadir al texto en vez de copiar cada uno</label>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="emo-toast" id="toast" role="status" aria-live="polite"></div>
+
+<section id="como-funciona">
+  <div class="container">
+    <div class="section-head">
+      <h2>Cómo se usa</h2>
+      <p>Sale de la lista oficial de Unicode (<span id="ver-unicode">Emoji</span>) con los nombres en español de Unicode CLDR.</p>
+    </div>
+    <div class="grid puntos">
+      <div class="punto"><h3>Clic y copiado</h3><p>Cada emoji se copia al pulsarlo y queda en <strong>Recientes</strong>. Con el teclado: <kbd>Tab</kbd> hasta la lista, flechas para moverte y <kbd>Enter</kbd> para copiar. <kbd>/</kbd> lleva al buscador.</p></div>
+      <div class="punto"><h3>Tonos de piel</h3><p>Elige un tono arriba y las manos y personas que lo admiten cambian a ese tono. El resto de emojis no cambia.</p></div>
+      <div class="punto"><h3>Compatibilidad</h3><p>Los emojis más nuevos no se ven en sistemas antiguos (salen como un cuadro o como varios emojis separados). La página detecta hasta qué versión muestra el tuyo y esconde los demás; puedes cambiarlo en el selector.</p></div>
+      <div class="punto"><h3>Para programar</h3><p>El panel del emoji elegido da su código como entidad HTML, <code>content</code> de CSS, escape de JavaScript, Java/JSON, Python, bytes UTF-8 y URL. Cada uno se copia con un clic.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="nav-logo" src="assets/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px;">
+        © 2026 Héctor Guzmán · Proyecto personal
+      </div>
+      <div class="footer-links">
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="https://github.com/arquitechthor/dev-tools">Código fuente</a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Herramientas personales, gratuitas y sin fines comerciales: sin publicidad, sin cookies y sin
+      seguimiento. Todo se ejecuta en tu navegador y no se envía nada a ningún servidor. Se ofrecen tal
+      cual, sin garantía. Código bajo
+      <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="license">GPL-3.0</a>
+      · <a href="aviso-legal.html">Aviso legal y privacidad</a>.
+    </p>
+    <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
+      <a href="https://kopitools.link">Kopi Tools</a>
+      <a href="https://arquitechthor.github.io/aws-cert-study/">Apuntes AWS</a>
+      <a href="https://arquitechthor.github.io/arquitechthor-spider/">Tech Spider</a>
+      <a href="https://arquitechthor.github.io/dev-tools/" aria-current="true">Dev Tools</a>
+      <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
+      <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/nav.js" defer></script>
+<script src="assets/emojis-datos.js" defer></script>
+<script src="assets/emoji.js" defer></script>
+<script src="assets/emojis.js" defer></script>
+</body>
+</html>
