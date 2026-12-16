@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dev Tools — herramientas para programar</title>
-<meta name="description" content="Herramientas para el día a día en desarrollo de software que se ejecutan en tu navegador: sin servidor, sin cookies y con el código a la vista.">
-<link rel="canonical" href="https://arquitechthor.github.io/dev-tools/">
+<title>JSON Formatter — formatea y valida JSON</title>
+<meta name="description" content="Formatea, minifica y valida JSON en tu navegador, con errores en español y sin redondear números grandes. Nada se envía a ningún servidor.">
+<link rel="canonical" href="https://arquitechthor.github.io/json-formatter/">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -16,15 +16,15 @@
   <div class="nav-inner">
     <a class="nav-brand" href="index.html">
       <img class="nav-logo" src="assets/logo.svg" alt="" width="32" height="32">
-      Dev Tools
+      JSON Formatter
     </a>
     <div class="nav-links">
       <a href="index.html" aria-current="page">Inicio</a>
       <div class="nav-menu">
         <button class="nav-menu-btn" type="button" aria-expanded="false">Herramientas</button>
         <div class="nav-submenu">
-          <a href="json-formatter.html">JSON formatter</a>
-          <a href="emojis.html">Emojis</a>
+          <a href="index.html" aria-current="page">JSON Formatter</a>
+          <a href="https://arquitechthor.github.io/emojis/">Emojis</a>
         </div>
       </div>
       <a href="https://arquitechthor.github.io/">Arquitechthor</a>
@@ -34,57 +34,70 @@
 </nav>
 
 <main id="contenido" tabindex="-1">
-<section class="hero">
-  <div class="container">
-    <span class="eyebrow">Dev Tools</span>
-    <h1>Herramientas para el <span class="gradient-text">día a día</span> programando</h1>
-    <p class="hero-desc">Pequeñas utilidades para desarrollo de software. Sí, ya existen por allí cosas parecidas,
-      pero no me fío de ellas: aquí todo se ejecuta en tu navegador, sin servidor, sin cookies y con el código a la vista.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="json-formatter.html">Abrir el JSON formatter</a>
-      <a class="btn btn-secondary" href="https://github.com/arquitechthor/dev-tools">Ver el código</a>
-    </div>
-  </div>
-</section>
+<section class="herramienta">
+  <div class="container ancho">
+    <header class="herr-cab">
+      <h1>JSON <span class="gradient-text">formatter</span></h1>
+      <p>Pega un JSON y te lo devuelve bonito: sangrado, coloreado y validado. Si no es válido, te dice dónde
+        está el error y qué falta.</p>
+      <p class="privado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Se procesa en tu navegador: el JSON no se envía a ningún sitio.</p>
+    </header>
 
-<section id="herramientas">
-  <div class="container">
-    <div class="section-head">
-      <h2>Herramientas</h2>
-      <p>Una página por herramienta. Irán llegando más.</p>
-    </div>
-    <div class="grid herramientas">
-      <a class="herr-tarjeta" href="json-formatter.html">
-        <svg class="herr-icono" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5c-3 0-4 1.5-4 4v3c0 2-1 3-3 4 2 1 3 2 3 4v3c0 2.5 1 4 4 4"/><path d="M20 5c3 0 4 1.5 4 4v3c0 2 1 3 3 4-2 1-3 2-3 4v3c0 2.5-1 4-4 4"/><path d="M13 16h6"/></svg>
-        <h3>JSON formatter</h3>
-        <p>Pega un JSON y te lo devuelve sangrado, coloreado y validado, con errores en español que dicen
-          la línea, la columna y qué falta.</p>
-        <span class="etiquetas"><span>Formatear</span><span>Minificar</span><span>Validar</span><span>Ordenar claves</span></span>
-      </a>
-      <a class="herr-tarjeta" href="emojis.html">
-        <svg class="herr-icono" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M11 19c1.3 2 3 3 5 3s3.7-1 5-3"/><path d="M12 12.5v1M20 12.5v1"/></svg>
-        <h3>Emojis</h3>
-        <p>Todos los emojis de Unicode por categorías, con nombre en español, tonos de piel y su código para
-          HTML, CSS, JavaScript, Java o Python. Clic y copiado.</p>
-        <span class="etiquetas"><span>Buscar</span><span>Copiar</span><span>Tonos de piel</span><span>Códigos</span></span>
-      </a>
-      <div class="herr-tarjeta proxima" aria-hidden="true">
-        <p>Próximamente, más herramientas.</p>
+    <div class="barra" role="toolbar" aria-label="Opciones del formateo">
+      <div class="grupo">
+        <button class="btn btn-primary btn-sm" type="button" data-accion="formatear" aria-pressed="true">Formatear</button>
+        <button class="btn btn-primary btn-sm" type="button" data-accion="minificar" aria-pressed="false">Minificar</button>
+      </div>
+      <label>Sangría
+        <select id="sangria">
+          <option value="2">2 espacios</option>
+          <option value="4">4 espacios</option>
+          <option value="tab">Tabulador</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="ordenar"> Ordenar claves</label>
+      <div class="grupo derecha">
+        <button class="btn btn-secondary btn-sm" type="button" data-accion="ejemplo">Ejemplo</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-accion="abrir">Abrir archivo</button>
+        <button class="btn btn-secondary btn-sm" type="button" data-accion="limpiar">Limpiar</button>
+        <input type="file" id="archivo" accept=".json,application/json,text/plain" hidden>
       </div>
     </div>
+
+    <div class="paneles">
+      <div class="panel">
+        <div class="panel-cab"><label for="entrada">Entrada</label><span class="tam" id="tam-entrada"></span></div>
+        <textarea id="entrada" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="estado"
+          placeholder='Pega aquí tu JSON o arrastra un archivo, p. ej. {"hola": "mundo"}'></textarea>
+      </div>
+      <div class="panel">
+        <div class="panel-cab">
+          <span id="salida-titulo">Resultado</span>
+          <div class="grupo">
+            <button class="btn btn-secondary btn-sm" type="button" data-accion="copiar" disabled>Copiar</button>
+            <button class="btn btn-secondary btn-sm" type="button" data-accion="descargar" disabled>Descargar</button>
+          </div>
+        </div>
+        <div class="json-error" id="error" role="alert" hidden></div>
+        <pre class="codigo vacia" tabindex="0" aria-labelledby="salida-titulo"><code id="salida"></code></pre>
+      </div>
+    </div>
+    <p class="estado" id="estado" role="status" aria-live="polite"></p>
+    <div class="json-avisos" id="avisos" hidden></div>
   </div>
 </section>
 
-<section id="por-que">
+<section id="como-funciona">
   <div class="container">
     <div class="section-head">
-      <h2>Por qué fiarse de estas</h2>
-      <p>Lo que pegas aquí puede ser una respuesta de producción, un token o datos de clientes. Por eso:</p>
+      <h2>Qué hace distinto</h2>
+      <p>Lee el JSON con un analizador propio en lugar de <code>JSON.parse</code>, y eso permite:</p>
     </div>
     <div class="grid puntos">
-      <div class="punto"><h3>Nada sale de tu navegador</h3><p>No hay servidor ni llamadas de red: el texto se procesa en la propia página. Puedes comprobarlo en la pestaña Red de las herramientas de desarrollo.</p></div>
-      <div class="punto"><h3>Sin cookies ni analítica</h3><p>Ni seguimiento, ni publicidad, ni librerías de terceros, ni CDN. Solo se recuerdan tus preferencias (como la sangría) en tu propio navegador.</p></div>
-      <div class="punto"><h3>Código abierto</h3><p>HTML, CSS y JavaScript sin compilar ni minificar, bajo licencia GPL-3.0 en <a href="https://github.com/arquitechthor/dev-tools">GitHub</a>. Lo que lees es lo que se ejecuta.</p></div>
+      <div class="punto"><h3>Errores que se entienden</h3><p>Línea, columna y una pista concreta: la coma que sobra antes de <code>}</code>, las comillas simples, los comentarios, un <code>True</code> en mayúscula…</p></div>
+      <div class="punto"><h3>Números exactos</h3><p>Cada número sale tal como entró. <code>JSON.parse</code> convertiría el ID <code>9007199254740993</code> en <code>9007199254740992</code>.</p></div>
+      <div class="punto"><h3>Claves repetidas</h3><p>Avisa si un objeto repite una clave, algo que JSON permite pero que casi todos los programas resuelven quedándose en silencio con el último valor.</p></div>
+      <div class="punto"><h3>Atajos</h3><p>Se formatea mientras escribes. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> fuerza el formateo, y puedes arrastrar un archivo <code>.json</code> a la entrada.</p></div>
     </div>
   </div>
 </section>
@@ -99,11 +112,11 @@
       </div>
       <div class="footer-links">
         <a href="aviso-legal.html">Aviso legal</a>
-        <a href="https://github.com/arquitechthor/dev-tools">Código fuente</a>
+        <a href="https://github.com/arquitechthor/json-formatter">Código fuente</a>
       </div>
     </div>
     <p class="footer-legal">
-      Herramientas personales, gratuitas y sin fines comerciales: sin publicidad, sin cookies y sin
+      Herramienta personal, gratuita y sin fines comerciales: sin publicidad, sin cookies y sin
       seguimiento. Todo se ejecuta en tu navegador y no se envía nada a ningún servidor. Se ofrecen tal
       cual, sin garantía. Código bajo
       <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="license">GPL-3.0</a>
@@ -111,9 +124,10 @@
     </p>
     <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
       <a href="https://kopitools.link">Kopi Tools</a>
-      <a href="https://arquitechthor.github.io/aws-cert-study/">Apuntes AWS</a>
-      <a href="https://arquitechthor.github.io/arquitechthor-spider/">Tech Spider</a>
-      <a href="https://arquitechthor.github.io/dev-tools/" aria-current="true">Dev Tools</a>
+      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
+      <a href="https://arquitechthor.github.io/tech-trainer/">Tech Trainer</a>
+      <a href="https://arquitechthor.github.io/json-formatter/" aria-current="true">JSON Formatter</a>
+      <a href="https://arquitechthor.github.io/emojis/">Emojis</a>
       <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
       <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
       <a href="https://arquitechthor.github.io/">Arquitechthor</a>
@@ -122,5 +136,7 @@
 </footer>
 
 <script src="assets/nav.js" defer></script>
+<script src="assets/json.js" defer></script>
+<script src="assets/json-formatter.js" defer></script>
 </body>
 </html>

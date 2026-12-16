@@ -1,6 +1,6 @@
 /* ============================================================
-   Dev Tools — arquitechthor.github.io/dev-tools
-   Paleta y componentes base copiados de Tech Spider (que vienen de aws-cert-study y kopi-web):
+   JSON Formatter — arquitechthor.github.io/json-formatter (hoja común con Emojis, ambos salieron de dev-tools)
+   Paleta y componentes base copiados de Tech Trainer (que vienen de aws-trainer y kopi-web):
    los repos son independientes. Usa las variables de :root en vez de escribir colores a mano.
    ============================================================ */
 :root {
@@ -214,7 +214,7 @@ footer { padding: 36px 0; border-top: 1px solid var(--border); }
 .footer-links a { font-size: 13.5px; color: var(--text-muted); }
 .footer-legal { margin: 20px 0 0; font-size: 12.5px; color: var(--text-faint); line-height: 1.55; max-width: 900px; }
 .footer-legal a { color: var(--text-muted); text-decoration: underline; }
-/* Línea común de webs al final del pie (igual en kopi-web, aws-cert-study, arquitechthor.github.io y Tech Spider) */
+/* Línea común de webs al final del pie (igual en kopi-web, aws-trainer, arquitechthor.github.io y Tech Trainer) */
 .footer-sitios {
   flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
   margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13.5px;
@@ -231,7 +231,7 @@ footer { padding: 36px 0; border-top: 1px solid var(--border); }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* ── Portada (index.html) ────────────────────────────────── */
+/* ── Tarjetas y puntos (heredado de la portada de dev-tools) ─ */
 .herramientas { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
 .herr-tarjeta {
   display: flex; flex-direction: column; gap: 8px; padding: 22px; color: var(--text);
@@ -251,7 +251,7 @@ footer { padding: 36px 0; border-top: 1px solid var(--border); }
 .punto h3 { font-size: 16px; margin-bottom: 6px; }
 .punto p { margin: 0; font-size: 14.5px; }
 
-/* ── Herramienta (json-formatter.html) ───────────────────── */
+/* ── Herramienta (index.html) ────────────────────────────── */
 .herramienta { padding: 36px 0 48px; background: var(--gradient-radial), var(--bg); }
 .container.ancho { max-width: 1400px; }
 .herr-cab h1 { margin-bottom: 8px; }
@@ -325,85 +325,3 @@ footer { padding: 36px 0; border-top: 1px solid var(--border); }
 .doc code, .punto code { font-family: var(--font-mono); font-size: .92em; color: var(--cyan-strong); }
 kbd { font-family: var(--font-mono); font-size: .85em; padding: 1px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 6px; color: var(--text); }
 
-/* ── Emojis (emojis.html) ────────────────────────────────── */
-:root { --font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif; }
-.emo-barra { margin-bottom: 6px; }
-.emo-buscar {
-  flex: 1 1 320px; position: relative; display: flex !important; align-items: center;
-}
-.emo-buscar svg { position: absolute; left: 12px; width: 18px; height: 18px; fill: none; stroke: var(--text-faint); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
-.emo-buscar input {
-  width: 100%; font: inherit; font-size: 15px; color: var(--text); background: var(--surface-2);
-  border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px 10px 38px;
-}
-.emo-buscar input:focus { outline: none; border-color: var(--cyan); }
-.emo-buscar input::placeholder { color: var(--text-faint); }
-.emo-tonos { display: flex; gap: 4px; }
-.emo-tono {
-  width: 38px; height: 38px; padding: 0; font: 22px/1 var(--font-emoji); cursor: pointer;
-  background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 8px;
-}
-.emo-tono[aria-checked="true"] { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); background: color-mix(in srgb, var(--cyan) 12%, var(--surface-2)); }
-.emo-nota { font-size: 13.5px; color: var(--text-faint); margin: 0 0 12px; }
-
-.emo-cats {
-  position: sticky; top: 61px; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; margin-bottom: 8px;
-  background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px);
-}
-.emo-cats a {
-  flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: 13.5px; font-weight: 600;
-  color: var(--text-muted); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 999px;
-}
-.emo-cats a span[aria-hidden] { font-family: var(--font-emoji); font-size: 16px; }
-.emo-cats a:hover { color: var(--text); border-color: var(--cyan); text-decoration: none; }
-@media (max-width: 1240px) { .emo-cat-nombre { display: none; } .emo-cats a { padding: 6px 10px; } }
-@media (max-width: 760px) { .emo-cats { top: 57px; } }
-
-.emo-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
-@media (max-width: 980px) { .emo-cuerpo { grid-template-columns: 1fr; } .emo-lado { order: -1; position: static !important; } }
-.emo-lista { min-height: 50vh; }
-.emo-grupo { padding: 0 0 18px; border: 0; scroll-margin-top: 120px; }
-.emo-grupo + .emo-grupo { border-top: 0; }
-.emo-grupo h2 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 20px; margin: 10px 0 6px; }
-.emo-grupo h3 { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); margin: 14px 0 6px; }
-.emo-cuenta { font-size: 13px; font-weight: 600; color: var(--text-faint); }
-.emo-borrar { font-size: 13px; font-weight: 500; margin-left: auto; }
-.emo-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 2px; }
-.emo {
-  aspect-ratio: 1; padding: 0; font: 28px/1 var(--font-emoji); cursor: pointer; color: var(--text);
-  background: transparent; border: 1px solid transparent; border-radius: 10px; transition: background .12s, transform .12s;
-}
-.emo:hover { background: var(--surface-2); border-color: var(--border-strong); transform: scale(1.12); }
-.emo:focus-visible { background: var(--surface-2); outline-offset: 0; }
-.emo:active { transform: scale(.95); }
-.emo-vacio { padding: 18px 0; }
-
-.emo-lado { position: sticky; top: 124px; display: flex; flex-direction: column; gap: 14px; }
-.emo-detalle-cuerpo { display: flex; align-items: center; gap: 14px; padding: 14px 16px 4px; }
-.emo-grande { font: 64px/1 var(--font-emoji); flex-shrink: 0; }
-.emo-det-nombre { font-size: 18px; margin: 0 0 4px; }
-.emo-det-info { font-size: 13px; margin: 0; color: var(--text-faint); }
-.emo-formatos { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: center; margin: 0; padding: 10px 16px 16px; font-size: 13px; }
-.emo-formatos dt { color: var(--text-faint); }
-.emo-formatos dd { margin: 0; min-width: 0; }
-.emo-fmt {
-  width: 100%; text-align: left; padding: 4px 8px; cursor: pointer; background: var(--bg); border: 1px solid var(--border);
-  border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text);
-}
-.emo-fmt:hover { border-color: var(--cyan); }
-.emo-fmt code { font-family: var(--font-mono), var(--font-emoji); font-size: 12.5px; color: var(--cyan-strong); }
-.emo-texto textarea {
-  width: 100%; min-height: 70px; resize: vertical; margin: 0; padding: 12px 16px; border: 0; outline: none;
-  font: 20px/1.4 var(--font), var(--font-emoji); color: var(--text); background: transparent;
-}
-.emo-texto textarea::placeholder { font-size: 13.5px; color: var(--text-faint); }
-.emo-acumular { display: flex; align-items: center; gap: 8px; padding: 8px 16px 12px; font-size: 13.5px; color: var(--text-muted); border-top: 1px solid var(--border); }
-.emo-acumular input { width: 16px; height: 16px; accent-color: var(--violet); }
-
-.emo-toast {
-  position: fixed; left: 50%; bottom: 24px; z-index: 80; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
-  padding: 10px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--text);
-  background: var(--surface-2); border: 1px solid var(--cyan); box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .7);
-  transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.emo-toast.visible { opacity: 1; transform: translate(-50%, 0); }
